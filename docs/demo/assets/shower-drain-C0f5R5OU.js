@@ -1,0 +1,1 @@
+import{t as e}from"./utils-CYiR_90p.js";var t=(({rimDiameter:t,drainDiameter:n,meshSize:r,thickness:i})=>e({od:t,id:t-i*2,h:i*2}))({rimDiameter:68,drainDiameter:37,meshSize:8,thickness:1.2});export{t as main};

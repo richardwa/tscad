@@ -2,6 +2,7 @@ import { fragment, h, vbox, div } from "solid-vanilla";
 import { fetchJson } from "../../../common/interface";
 import { ClickLink, Header } from "./components";
 import { router } from "../routes";
+import { projectFileNames } from "../project-modules";
 
 export const ProjectList = () =>
   vbox()
@@ -14,7 +15,9 @@ export const ProjectList = () =>
       vbox()
         .css("padding", ".25rem")
         .do(async (node) => {
-          const files = await fetchJson("listProjects");
+          const files: string[] = __STATIC_DEMO__
+            ? projectFileNames
+            : await fetchJson("listProjects");
           node.inner(
             ...files.map((file) =>
               ClickLink()

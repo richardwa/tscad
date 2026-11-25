@@ -6,7 +6,8 @@
   "scripts": {
     "start": "vite",
     "format": "bun x prettier -w *.json *.ts ./src",
-    "check": "tsc && vite build"
+    "check": "tsc && vite build",
+    "build-demo": "tsc && vite build --config vite.config.demo.ts"
   },
   "dependencies": {
     "kd-tree-javascript": "^1.0.3",

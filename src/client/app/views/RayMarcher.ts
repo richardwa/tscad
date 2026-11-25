@@ -20,9 +20,7 @@ import { dualMarch } from "../../../common/dual3/dual-march";
 import { processPolygons } from "../../../common/util/process-mesh";
 import { fragment, h } from "solid-vanilla";
 import { Button, Header } from "./components";
-
-// @ts-ignore
-const modules = import.meta.glob("../../../../projects/*");
+import { loadProject } from "../project-modules";
 
 const downloadShape = (mainShape: any, fileName: string) => {
   const objFileName = replaceFileExtension(fileName, "obj");
@@ -53,9 +51,7 @@ const downloadShape = (mainShape: any, fileName: string) => {
 
 export const RayMarcher = (file: string) =>
   fragment().do(async (node) => {
-    // @ts-ignore
-    const path = `../../../../projects/${file}`;
-    const loader = modules[path];
+    const loader = loadProject(file);
     if (!loader) {
       node.inner(Header().inner("import failed"));
       return;

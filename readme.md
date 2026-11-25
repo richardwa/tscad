@@ -26,6 +26,15 @@ bun install
 bun start
 ```
 
+## Build static demo
+
+Compiles the app and all project files into `docs/demo`. The demo uses hash
+routes (`#/raymarch/sample.ts`) and needs no server API.
+
+```sh
+bun run build-demo
+```
+
 ## write to obj file
 
 ```sh

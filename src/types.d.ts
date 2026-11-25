@@ -1,3 +1,5 @@
+declare const __STATIC_DEMO__: boolean;
+
 type Pair<T> = [T, T];
 type TriArray<T> = [T, T, T];
 type QuadArray<T> = [T, T, T, T];

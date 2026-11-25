@@ -1,0 +1,1 @@
+import{n as e,r as t,t as n}from"./primitives-WRC-hcDH.js";var r=e(6,10),i=t(2,r);n(10,20);var a=i;export{a as main};
