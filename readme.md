@@ -2,9 +2,19 @@
 
 Constructive Solid Geometry (CSG) using Signed Distance Functions (SDF) and Typescript
 
+## Static demo
+
+Compiles the app and all project files into [docs/demo](https://richardwa.github.io/tscad/demo). The demo uses hash
+routes (`#/raymarch/sample.ts`) and needs no server API.
+
+```sh
+bun run build-demo
+```
 ## Features
 
 - Language support / coder friendly - I want a 3D modeling tool similar to openscad, but with a full language tools, IDE, etc for easy coding. This is why typescript is my first choice.
+  ![workspace](./docs/pics/workspace.png)
+  
 - Implicit Functions - The other aspect that peaked my interest is ImplicitCAD. I was impressed with the elegance in the maths. Haskell is an awesome language and i would recommend anyone learn it, however IDE support was still missing at the time of this writing.
 - Rounded Union - I always felt this was missing in Openscad, and was a major driver for me to find my own solution. With SDF this is very easy to implement.
 - Version Control - using code has other major advantages like version control and diff's.
@@ -21,19 +31,10 @@ git clone https://github.com/richardwa/tscad.git
 bun install
 ```
 
-## Start viewer http://localhost:5173/raymarch/sample.ts
-
+## Start viewer
+http://localhost:5173/raymarch/sample.ts 
 ```sh
 bun start
-```
-
-## Build static demo
-
-Compiles the app and all project files into [docs/demo](https://richardwa.github.io/tscad/demo). The demo uses hash
-routes (`#/raymarch/sample.ts`) and needs no server API.
-
-```sh
-bun run build-demo
 ```
 
 ## write to obj file
@@ -57,10 +58,7 @@ bun run render ./projects/sample.ts
 - large marching bounds - can be large without incurring much cost.
 - variable sized cubes. when extracting surface to get a good shape and not spend too much cycles/file size on the flat parts
   ![sphere-cube](./docs/pics/sphere-cube.jpg)
-  ![cylinder](./docs/pics/cylinder.png)
 
-- the static demo is just POC, intended use case is use this library in your IDE. You get git versioning, ide type support and interactive preview.
-  ![workspace](./docs/pics/workspace.png)
 
 ## 3D Printing / Slicing
 
