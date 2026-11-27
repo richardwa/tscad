@@ -11,7 +11,8 @@ Constructive Solid Geometry (CSG) using Signed Distance Functions (SDF) and Type
 - exports to OBJ file format. I was able to export STL (ascii) initially, but it turns out that OBJ was even easier and gave smaller file sizes.
 
 ## Cons
-- 3D mesh files are ugly!!! Why is it that the viewer renders a sharp image but the obj file is so imprecise?  Unfortunately this is the downfall of using SDF, It is very easy for the ray marcher algorithm but very difficult to get out polygons.  If anyone has the perfect solution it would be used in MRI imaging and other multi-million dollar systems.
+
+- 3D mesh files are ugly!!! Why is it that the viewer renders a sharp image but the obj file is so imprecise? Unfortunately this is the downfall of using SDF, It is very easy for the ray marcher algorithm but very difficult to get out polygons. If anyone has the perfect solution it would be used in MRI imaging and other multi-million dollar systems.
 
 ## Setup
 
@@ -28,7 +29,7 @@ bun start
 
 ## Build static demo
 
-Compiles the app and all project files into `docs/demo`. The demo uses hash
+Compiles the app and all project files into [docs/demo](https://richardwa.github.io/tscad/demo). The demo uses hash
 routes (`#/raymarch/sample.ts`) and needs no server API.
 
 ```sh
@@ -53,17 +54,17 @@ bun run render ./projects/sample.ts
 
 ## Implicit Surface Extraction - Dual Marching Cubes
 
-- I spent alot of time working on this to get all the features I was looking for in an extraction algorithm.
-- bounds can be arbitarily large without incurring much cost.
-- variable sized cubes when extracting surface to get a good shape and not spend too much cycles/file size on the flat parts
-- somewhat easy to understand implemetation. At first my implemenations had alot of conditionals (up, down , left, right etc) when working on cubes. There were symetries to be exploited for shorter code, but took a while to find the best way.
-- while i may still look into mesh simplification, I don't want to solely rely on post processing. Didn't want to waste cycles on creating then removing small triangles.
-- no cracks on the rendered object
-- example: rounded union of cube and sphere with variable sized mesh
+- large marching bounds - can be large without incurring much cost.
+- variable sized cubes. when extracting surface to get a good shape and not spend too much cycles/file size on the flat parts
+  ![sphere-cube](./docs/pics/sphere-cube.jpg)
+  ![cylinder](./docs/pics/cylinder.png)
+
+- the static demo is just POC, intended use case is use this library in your IDE. You get git versioning, ide type support and interactive preview.
+  ![workspace](./docs/pics/workspace.png)
 
 ## 3D Printing / Slicing
 
-- while Dual Marching Cubes can produce reasonable high quality models, there are can still be rendering artifacts. To overcome these, we can use the 'slicing' render which gives a solid with holes but should be usable by a slicer.  Only downside is to pre-rotate the shape on how it should sit on the bed.
+- while Dual Marching Cubes can produce reasonable high quality models, there are can still be rendering artifacts. To overcome these, we can use the 'slicing' render which gives a solid with holes but should be usable by a slicer. Only downside is to pre-rotate the shape on how it should sit on the bed.
 
 ## References
 

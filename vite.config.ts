@@ -1,6 +1,7 @@
 import path from "path";
 import { defineConfig, ViteDevServer } from "vite";
-import express from "express";import { configureRoutes } from "./src/server/routes.ts";
+import express from "express";
+import { configureRoutes } from "./src/server/routes.ts";
 
 const expressPlugin = () => ({
   name: "vite-plugin-express",
@@ -14,7 +15,7 @@ const expressPlugin = () => ({
 export default defineConfig({
   root: "src/client",
   server: {
-    port: 5178,
+    port: 5177,
     host: true,
     allowedHosts: true,
     strictPort: true,
